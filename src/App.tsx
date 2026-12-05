@@ -1,19 +1,18 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, MapPin, Menu, Phone, Play, Sparkles, Star, X } from 'lucide-react';
+import { ArrowRight, MapPin, Menu, Phone, X } from 'lucide-react';
 import {
   BANQUET_FACTS,
   HERO_FACTS,
   HOTEL_INFO,
   HOTEL_POLICIES,
-  MARQUEE_HIGHLIGHTS,
   NEARBY_LANDMARKS,
   ROOM_HIGHLIGHTS,
 } from './data/hotelData';
 import hotelDiningImg from './assets/hotel-dining.jpg';
 import { OpeningPreloader } from './components/OpeningPreloader';
 import { ScrollHotelWalkthrough } from './components/ScrollHotelWalkthrough';
-import { ContainerScroll3D, InfiniteMarquee, SpotlightCard } from './components/ui21';
+import { ContainerScroll3D, SpotlightCard } from './components/ui21';
 import { ConsultationModal, type ModalState } from './components/ConsultationModal';
 
 const InteractiveHotel3D = lazy(() =>
@@ -21,14 +20,14 @@ const InteractiveHotel3D = lazy(() =>
 );
 
 const revealMotion = {
-  initial: { opacity: 0, y: 20 },
+  initial: { opacity: 0, y: 18 },
   whileInView: { opacity: 1, y: 0 },
   viewport: { once: true, amount: 0.05 },
-  transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] as const },
+  transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1] as const },
 };
 
 export function App() {
-  const [introKey, setIntroKey] = useState(0);
+  const [introKey] = useState(0);
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [modalState, setModalState] = useState<ModalState>({ type: 'closed' });
@@ -40,44 +39,33 @@ export function App() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const replayIntro = () => {
-    window.scrollTo({ top: 0, behavior: 'auto' });
-    setIntroKey((k) => k + 1);
-  };
-
   const navItems = [
     ['#mockup', '3D Room'],
     ['#rooms', 'Rooms'],
     ['#banquet', 'Banquet Hall'],
-    ['#policies', 'Policies & Map'],
-    ['#reviews', 'Reviews'],
+    ['#policies', 'Location & Policies'],
     ['#contact', 'Contact'],
   ] as const;
 
   return (
     <div className="relative min-h-screen bg-[#120F0C] text-[#F7F3EC]">
-      {/* Opening Cinematic "Hotel Rahul Deluxe" Animation */}
+      {/* Opening Name Animation */}
       <OpeningPreloader playKey={introKey} />
 
-      {/* Fixed Scroll-Scrubbed Hotel Walkthrough Background */}
+      {/* Scroll-Scrubbed Hotel Walkthrough Background */}
       <ScrollHotelWalkthrough />
 
-      {/* Glassmorphic Navigation Bar */}
+      {/* Header */}
       <header
         className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
           scrolled
-            ? 'border-b border-white/10 bg-[#120F0C]/85 py-3.5 backdrop-blur-xl shadow-[0_12px_40px_rgba(0,0,0,0.4)]'
+            ? 'border-b border-white/10 bg-[#120F0C]/88 py-3.5 backdrop-blur-xl shadow-[0_12px_40px_rgba(0,0,0,0.4)]'
             : 'bg-gradient-to-b from-[#0F0C09]/80 to-transparent py-5'
         }`}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
-          <a href="#top" className="flex items-center gap-3">
-            <span className="flex h-9 w-9 items-center justify-center border border-[#C8A464]/60 bg-[#171410]/80 font-serif-luxury text-base italic text-[#C8A464]">
-              RD
-            </span>
-            <span className="font-serif-luxury text-xl tracking-wide text-[#F7F3EC] sm:text-2xl">
-              Hotel Rahul <em className="italic text-[#C8A464]">Deluxe</em>
-            </span>
+          <a href="#top" className="font-serif-luxury text-xl tracking-wide text-[#F7F3EC] sm:text-2xl">
+            Hotel Rahul <em className="italic text-[#C8A464]">Deluxe</em>
           </a>
 
           <nav aria-label="Primary" className="hidden items-center gap-7 lg:flex">
@@ -93,15 +81,6 @@ export function App() {
           </nav>
 
           <div className="flex items-center gap-2.5">
-            <button
-              type="button"
-              onClick={replayIntro}
-              title="Replay opening animation"
-              className="hidden items-center gap-1.5 rounded-sm border border-white/15 bg-white/[0.04] px-3 py-2 text-[11px] font-medium tracking-[0.16em] text-[#C6BEB2] uppercase transition-colors hover:border-[#C8A464]/60 hover:text-[#F7F3EC] sm:inline-flex"
-            >
-              <Play className="h-3 w-3 text-[#C8A464]" />
-              Intro
-            </button>
             <button
               type="button"
               onClick={() => setModalState({ type: 'inquiry' })}
@@ -134,82 +113,46 @@ export function App() {
                   {label}
                 </a>
               ))}
-              <div className="mt-2 flex gap-2 border-t border-white/10 pt-4">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMobileMenuOpen(false);
-                    replayIntro();
-                  }}
-                  className="flex-1 rounded-sm border border-white/20 py-2.5 text-xs tracking-[0.16em] uppercase"
-                >
-                  Replay Intro
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMobileMenuOpen(false);
-                    setModalState({ type: 'inquiry' });
-                  }}
-                  className="flex-1 rounded-sm bg-[#C8A464] py-2.5 text-xs font-semibold tracking-[0.16em] text-[#120F0C] uppercase"
-                >
-                  Enquire
-                </button>
-              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  setModalState({ type: 'inquiry' });
+                }}
+                className="mt-2 rounded-sm bg-[#C8A464] py-2.5 text-xs font-semibold tracking-[0.16em] text-[#120F0C] uppercase"
+              >
+                Enquire Now
+              </button>
             </div>
           </div>
         )}
       </header>
 
-      {/* Main Content Scrolling Over the Hotel Walkthrough */}
+      {/* Main Content */}
       <main id="top" className="relative z-10">
         {/* 1. HERO SECTION */}
         <section className="relative flex min-h-screen flex-col justify-between px-5 pt-32 pb-10 sm:px-8 sm:pt-36">
           <div className="mx-auto my-auto max-w-4xl text-center">
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.15 }}
-              className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#C8A464]/35 bg-black/50 px-4 py-1.5 backdrop-blur-md"
-            >
-              <Sparkles className="h-3.5 w-3.5 text-[#C8A464]" />
-              <span className="text-[11px] font-medium tracking-[0.24em] text-[#C8A464] uppercase">
-                Ganeshpeth Colony · Near ST Bus Stand, Nagpur
-              </span>
-            </motion.div>
+            <p className="mb-4 text-[11px] font-medium tracking-[0.28em] text-[#C8A464] uppercase">
+              Ganeshpeth Colony · Near ST Bus Stand, Nagpur
+            </p>
 
-            <motion.h1
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.85, delay: 0.25 }}
-              className="font-serif-luxury text-5xl font-normal leading-[1.04] tracking-tight text-[#F7F3EC] drop-shadow-[0_12px_32px_rgba(0,0,0,0.65)] sm:text-7xl lg:text-8xl"
-            >
-              Stay &amp; Celebrate
-              <span className="block italic text-[#C8A464]">in Central Nagpur</span>
-            </motion.h1>
+            <h1 className="font-serif-luxury text-5xl font-normal leading-[1.04] tracking-tight text-[#F7F3EC] drop-shadow-[0_12px_32px_rgba(0,0,0,0.65)] sm:text-7xl lg:text-8xl">
+              Hotel Rahul
+              <span className="block italic text-[#C8A464]">Deluxe, Nagpur</span>
+            </h1>
 
-            <motion.p
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.85, delay: 0.35 }}
-              className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-[#E4DDD2] sm:text-lg"
-            >
-              Hotel Rahul Deluxe offers comfortable Deluxe Double Rooms, a dedicated indoor banquet
-              hall for weddings and family gatherings, and a 24-hour front desk on Ghat Road /
-              Subhash Road.
-            </motion.p>
+            <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-[#E4DDD2] sm:text-lg">
+              Deluxe Double Rooms and an indoor banquet hall in Ganeshpeth Colony, next to the ST
+              Bus Stand on Ghat Road / Subhash Road, with a 24-hour front desk.
+            </p>
 
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.85, delay: 0.45 }}
-              className="mt-9 flex flex-wrap items-center justify-center gap-4"
-            >
+            <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
               <a
                 href="#mockup"
-                className="inline-flex items-center gap-2.5 rounded-sm bg-[#C8A464] px-7 py-3.5 text-xs font-semibold tracking-[0.2em] text-[#120F0C] uppercase shadow-[0_14px_40px_rgba(200,164,100,0.28)] transition-all hover:bg-[#DFBC7E]"
+                className="inline-flex items-center gap-2.5 rounded-sm bg-[#C8A464] px-7 py-3.5 text-xs font-semibold tracking-[0.2em] text-[#120F0C] uppercase transition-colors hover:bg-[#DFBC7E]"
               >
-                Explore 3D Room Mockup
+                View 3D Room Layout
                 <ArrowRight className="h-4 w-4" />
               </a>
               <button
@@ -217,18 +160,12 @@ export function App() {
                 onClick={() => setModalState({ type: 'inquiry' })}
                 className="inline-flex items-center gap-2.5 rounded-sm border border-white/25 bg-black/45 px-7 py-3.5 text-xs font-medium tracking-[0.2em] text-[#F7F3EC] uppercase backdrop-blur-md transition-colors hover:border-[#C8A464] hover:text-[#C8A464]"
               >
-                Enquire Stay / Banquet
+                Room &amp; Banquet Enquiry
               </button>
-            </motion.div>
+            </div>
           </div>
 
-          {/* Verified Hotel Quick Facts Strip */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.85, delay: 0.55 }}
-            className="glass-panel mx-auto mt-12 w-full max-w-6xl rounded-sm px-6 py-7 sm:px-10"
-          >
+          <div className="glass-panel mx-auto mt-12 w-full max-w-6xl rounded-sm px-6 py-7 sm:px-10">
             <div className="grid grid-cols-1 gap-6 divide-y divide-white/10 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
               {HERO_FACTS.map((fact) => (
                 <div key={fact.label} className="pt-4 text-center first:pt-0 sm:pt-0">
@@ -241,22 +178,22 @@ export function App() {
                 </div>
               ))}
             </div>
-          </motion.div>
+          </div>
         </section>
 
-        {/* 2. PLAYABLE 3D DELUXE ROOM MOCKUP */}
-        <section id="mockup" className="scroll-mt-20 px-5 py-24 sm:px-8 lg:py-32">
+        {/* 2. PLAYABLE 3D ROOM MOCKUP */}
+        <section id="mockup" className="scroll-mt-20 px-5 py-24 sm:px-8 lg:py-28">
           <div className="mx-auto max-w-7xl">
-            <motion.div {...revealMotion} className="mb-12 max-w-2xl">
-              <p className="mb-3 text-[11px] font-medium tracking-[0.28em] text-[#C8A464] uppercase">
-                Interactive Spatial Preview
+            <motion.div {...revealMotion} className="mb-10 max-w-2xl">
+              <p className="mb-3 text-[11px] font-medium tracking-[0.26em] text-[#C8A464] uppercase">
+                Interactive Room Preview
               </p>
-              <h2 className="font-serif-luxury text-4xl font-normal leading-tight text-[#F7F3EC] sm:text-5xl lg:text-6xl">
-                Preview the Deluxe Room in <em className="italic text-[#C8A464]">Real-Time 3D</em>
+              <h2 className="font-serif-luxury text-4xl font-normal leading-tight text-[#F7F3EC] sm:text-5xl">
+                Deluxe Double Room <em className="italic text-[#C8A464]">3D Layout</em>
               </h2>
-              <p className="mt-4 text-sm leading-relaxed text-[#C6BEB2] sm:text-base">
-                Drag to orbit around the room layout, test lighting moods, and tap numbered markers
-                to view amenities including free wired internet, TV, and rollaway bed availability.
+              <p className="mt-3 text-sm leading-relaxed text-[#C6BEB2] sm:text-base">
+                Drag to rotate, switch camera angles or lighting modes, and select markers 01–04 to
+                inspect room furnishings and amenities.
               </p>
             </motion.div>
 
@@ -264,7 +201,7 @@ export function App() {
               <Suspense
                 fallback={
                   <div className="glass-panel flex h-[480px] items-center justify-center rounded-sm text-xs tracking-[0.22em] text-[#C8A464] uppercase">
-                    Loading Interactive 3D Room...
+                    Loading 3D Room...
                   </div>
                 }
               >
@@ -274,20 +211,16 @@ export function App() {
           </div>
         </section>
 
-        {/* 3. ROOMS, SERVICES & BANQUET HIGHLIGHTS */}
-        <section id="rooms" className="scroll-mt-20 px-5 py-20 sm:px-8 lg:py-28">
+        {/* 3. ROOMS & SERVICES */}
+        <section id="rooms" className="scroll-mt-20 px-5 py-20 sm:px-8 lg:py-24">
           <div className="mx-auto max-w-7xl">
-            <motion.div {...revealMotion} className="mb-12 max-w-2xl">
-              <p className="mb-3 text-[11px] font-medium tracking-[0.28em] text-[#C8A464] uppercase">
+            <motion.div {...revealMotion} className="mb-10 max-w-2xl">
+              <p className="mb-3 text-[11px] font-medium tracking-[0.26em] text-[#C8A464] uppercase">
                 Accommodation &amp; Services
               </p>
               <h2 className="font-serif-luxury text-4xl font-normal text-[#F7F3EC] sm:text-5xl">
-                Deluxe Stays &amp; <em className="italic text-[#C8A464]">Guest Care</em>
+                Rooms &amp; <em className="italic text-[#C8A464]">Amenities</em>
               </h2>
-              <p className="mt-4 text-sm leading-relaxed text-[#C6BEB2] sm:text-base">
-                Confirmed listings highlight our Deluxe Double Room (~15 sq m, sleeps 3) alongside
-                24-hour front desk, room service, laundry, and travel desk support.
-              </p>
             </motion.div>
 
             <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
@@ -302,7 +235,7 @@ export function App() {
                       src={card.image}
                       alt={card.title}
                       loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                   </div>
                   <div className="mt-5">
@@ -316,7 +249,7 @@ export function App() {
                       {card.description}
                     </p>
                     <span className="mt-4 inline-flex items-center gap-2 text-xs font-medium tracking-[0.16em] text-[#C8A464] uppercase">
-                      View details
+                      Details
                       <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
                     </span>
                   </div>
@@ -326,11 +259,8 @@ export function App() {
           </div>
         </section>
 
-        {/* Marquee Highlight Bar */}
-        <InfiniteMarquee items={MARQUEE_HIGHLIGHTS} />
-
         {/* 4. BANQUET HALL & EVENT RULES */}
-        <section id="banquet" className="scroll-mt-20 px-5 py-24 sm:px-8 lg:py-32">
+        <section id="banquet" className="scroll-mt-20 px-5 py-20 sm:px-8 lg:py-28">
           <div className="mx-auto max-w-6xl">
             <motion.div
               {...revealMotion}
@@ -339,7 +269,7 @@ export function App() {
               <div className="overflow-hidden rounded-sm border border-white/10 lg:col-span-5">
                 <img
                   src={hotelDiningImg}
-                  alt="Indoor banquet and dining venue at Hotel Rahul Deluxe, Nagpur"
+                  alt="Indoor banquet hall at Hotel Rahul Deluxe, Nagpur"
                   loading="lazy"
                   className="aspect-[4/3] w-full object-cover"
                 />
@@ -347,16 +277,14 @@ export function App() {
 
               <div className="lg:col-span-7 lg:pl-4">
                 <p className="mb-3 text-[11px] font-medium tracking-[0.26em] text-[#C8A464] uppercase">
-                  Weddings &amp; Celebrations
+                  Banquet &amp; Events
                 </p>
                 <h2 className="font-serif-luxury text-4xl font-normal leading-tight text-[#F7F3EC] sm:text-5xl">
-                  Indoor Banquet Hall <br />
-                  <em className="italic text-[#C8A464]">For Memorable Gatherings</em>
+                  Indoor Banquet <em className="italic text-[#C8A464]">Hall</em>
                 </h2>
                 <p className="mt-4 text-sm leading-relaxed text-[#C6BEB2]">
-                  Host engagements, weddings, and family receptions in our indoor banquet hall.
-                  Directory listings quote vegetarian plates starting at ₹500–₹650 (taxes extra);
-                  please confirm current per-plate rates and seating layout directly with management.
+                  Suitable for weddings, receptions, and family functions with vegetarian and
+                  non-vegetarian catering options. Contact the desk for a current event quote.
                 </p>
 
                 <dl className="mt-6 grid grid-cols-1 gap-4 border-t border-white/10 pt-5 sm:grid-cols-2">
@@ -380,7 +308,7 @@ export function App() {
                   }
                   className="mt-7 inline-flex items-center gap-2.5 rounded-sm bg-[#C8A464] px-6 py-3 text-xs font-semibold tracking-[0.18em] text-[#120F0C] uppercase transition-colors hover:bg-[#DFBC7E]"
                 >
-                  Request Current Banquet Quote
+                  Request Banquet Quote
                   <ArrowRight className="h-3.5 w-3.5" />
                 </button>
               </div>
@@ -388,19 +316,18 @@ export function App() {
           </div>
         </section>
 
-        {/* 5. LOCATION CONNECTIVITY & HOUSE POLICIES */}
-        <section id="policies" className="scroll-mt-20 px-5 py-20 sm:px-8 lg:py-28">
+        {/* 5. LOCATION & HOUSE POLICIES */}
+        <section id="policies" className="scroll-mt-20 px-5 py-20 sm:px-8 lg:py-24">
           <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 lg:grid-cols-12">
-            {/* Nearby Nagpur Landmarks */}
             <SpotlightCard className="p-7 sm:p-9 lg:col-span-6">
               <div className="mb-2 flex items-center gap-2 text-[#C8A464]">
                 <MapPin className="h-4 w-4" />
-                <span className="text-[11px] font-medium tracking-[0.26em] uppercase">
-                  Nagpur Connectivity
+                <span className="text-[11px] font-medium tracking-[0.24em] uppercase">
+                  Location &amp; Transit
                 </span>
               </div>
               <h2 className="font-serif-luxury text-3xl font-normal text-[#F7F3EC] sm:text-4xl">
-                Central <em className="italic text-[#C8A464]">Location</em>
+                Ganeshpeth Colony, <em className="italic text-[#C8A464]">Nagpur</em>
               </h2>
               <p className="mt-3 text-sm text-[#C6BEB2]">{HOTEL_INFO.address}</p>
 
@@ -417,13 +344,12 @@ export function App() {
               </ul>
             </SpotlightCard>
 
-            {/* Hotel Policies */}
             <SpotlightCard className="p-7 sm:p-9 lg:col-span-6">
-              <p className="mb-2 text-[11px] font-medium tracking-[0.26em] text-[#C8A464] uppercase">
-                Guest Guidelines
+              <p className="mb-2 text-[11px] font-medium tracking-[0.24em] text-[#C8A464] uppercase">
+                Guest Information
               </p>
               <h2 className="font-serif-luxury text-3xl font-normal text-[#F7F3EC] sm:text-4xl">
-                Stay <em className="italic text-[#C8A464]">Policies</em>
+                House <em className="italic text-[#C8A464]">Policies</em>
               </h2>
 
               <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2">
@@ -443,60 +369,29 @@ export function App() {
           </div>
         </section>
 
-        {/* 6. GUEST FEEDBACK SUMMARY */}
-        <section id="reviews" className="scroll-mt-20 px-5 py-20 sm:px-8 lg:py-24">
-          <div className="mx-auto max-w-5xl">
-            <motion.div {...revealMotion}>
-              <SpotlightCard className="p-8 text-center sm:p-12">
-                <div
-                  className="mb-4 inline-flex items-center gap-1.5 text-[#C8A464]"
-                  aria-label="Rated highly by early guests"
-                >
-                  {Array.from({ length: 5 }).map((_, i) => (
-                    <Star key={i} className="h-4 w-4 fill-current" />
-                  ))}
-                </div>
-                <p className="mb-2 text-[11px] font-medium tracking-[0.26em] text-[#C8A464] uppercase">
-                  Guest Feedback &amp; Ratings
-                </p>
-                <h2 className="font-serif-luxury text-3xl font-normal text-[#F7F3EC] sm:text-5xl">
-                  Highly Rated for <em className="italic text-[#C8A464]">Transit Convenience</em>
-                </h2>
-                <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-[#C6BEB2] sm:text-base">
-                  Listed with top guest scores (10/10 on Expedia across a small number of early
-                  reviews). Guests value the immediate proximity to Ganeshpeth ST Bus Stand,
-                  24-hour front desk assistance, room service, laundry, and the travel desk for
-                  flight and train bookings.
-                </p>
-              </SpotlightCard>
-            </motion.div>
-          </div>
-        </section>
-
-        {/* 7. CONTACT & CONFIRMATION FINALE */}
-        <section id="contact" className="scroll-mt-20 px-5 py-24 sm:px-8 lg:py-32">
+        {/* 6. DIRECT CONTACT */}
+        <section id="contact" className="scroll-mt-20 px-5 py-20 sm:px-8 lg:py-28">
           <motion.div
             {...revealMotion}
-            className="glass-panel mx-auto max-w-4xl rounded-sm border border-[#C8A464]/25 px-6 py-14 text-center sm:px-14 sm:py-20"
+            className="glass-panel mx-auto max-w-4xl rounded-sm border border-[#C8A464]/25 px-6 py-12 text-center sm:px-14 sm:py-16"
           >
-            <p className="mb-3 text-[11px] font-medium tracking-[0.28em] text-[#C8A464] uppercase">
-              Direct Reservations &amp; Event Desk
+            <p className="mb-3 text-[11px] font-medium tracking-[0.26em] text-[#C8A464] uppercase">
+              Reservations &amp; Banquet Desk
             </p>
-            <h2 className="font-serif-luxury text-4xl font-normal text-[#F7F3EC] sm:text-6xl">
-              Plan Your Visit to <em className="italic text-[#C8A464]">Nagpur</em>
+            <h2 className="font-serif-luxury text-4xl font-normal text-[#F7F3EC] sm:text-5xl">
+              Contact Hotel Rahul <em className="italic text-[#C8A464]">Deluxe</em>
             </h2>
-            <p className="mx-auto mt-5 max-w-xl text-sm leading-relaxed text-[#C6BEB2] sm:text-base">
-              {HOTEL_INFO.address}. Confirm current room availability, exact room rates, and
-              customized banquet hall menus directly with our front desk.
+            <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-[#C6BEB2] sm:text-base">
+              {HOTEL_INFO.address}
             </p>
 
-            <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
               <button
                 type="button"
                 onClick={() => setModalState({ type: 'inquiry' })}
                 className="rounded-sm bg-[#C8A464] px-8 py-3.5 text-xs font-semibold tracking-[0.2em] text-[#120F0C] uppercase transition-colors hover:bg-[#DFBC7E]"
               >
-                Enquire Stay or Banquet
+                Send Enquiry
               </button>
               <a
                 href={HOTEL_INFO.phoneHref}
@@ -506,50 +401,41 @@ export function App() {
                 {HOTEL_INFO.phoneDisplay}
               </a>
             </div>
-            <p className="mt-4 text-xs text-[#C6BEB2]/75">
-              {HOTEL_INFO.phoneVariantsNote} · Directory listing: {HOTEL_INFO.directoryUrl}
-            </p>
           </motion.div>
         </section>
       </main>
 
-      {/* 8. FOOTER */}
-      <footer className="relative z-10 border-t border-white/10 bg-[#0E0B09]/95 px-5 py-16 backdrop-blur-xl sm:px-8">
+      {/* Footer */}
+      <footer className="relative z-10 border-t border-white/10 bg-[#0E0B09]/95 px-5 py-14 backdrop-blur-xl sm:px-8">
         <div className="mx-auto max-w-7xl">
-          <div className="grid grid-cols-1 gap-10 border-b border-white/10 pb-12 md:grid-cols-12">
+          <div className="grid grid-cols-1 gap-10 border-b border-white/10 pb-10 md:grid-cols-12">
             <div className="md:col-span-5">
-              <div className="flex items-center gap-3">
-                <span className="flex h-9 w-9 items-center justify-center border border-[#C8A464]/60 bg-[#171410] font-serif-luxury text-base italic text-[#C8A464]">
-                  RD
-                </span>
-                <span className="font-serif-luxury text-2xl text-[#F7F3EC]">
-                  Hotel Rahul <em className="italic text-[#C8A464]">Deluxe</em>
-                </span>
+              <div className="font-serif-luxury text-2xl text-[#F7F3EC]">
+                Hotel Rahul <em className="italic text-[#C8A464]">Deluxe</em>
               </div>
-              <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#C6BEB2]">
-                {HOTEL_INFO.address}. Comfortable Deluxe Double stays and an indoor banquet hall
-                in central Nagpur.
+              <p className="mt-3 max-w-sm text-sm leading-relaxed text-[#C6BEB2]">
+                {HOTEL_INFO.address}
               </p>
             </div>
 
             <div className="md:col-span-3">
               <h3 className="mb-4 text-[11px] font-medium tracking-[0.22em] text-[#C8A464] uppercase">
-                Explore
+                Sections
               </h3>
               <ul className="space-y-2.5 text-sm text-[#C6BEB2]">
                 <li>
                   <a href="#mockup" className="hover:text-[#F7F3EC]">
-                    3D Room Mockup
+                    3D Room Layout
                   </a>
                 </li>
                 <li>
                   <a href="#rooms" className="hover:text-[#F7F3EC]">
-                    Deluxe Double Room
+                    Rooms &amp; Amenities
                   </a>
                 </li>
                 <li>
                   <a href="#banquet" className="hover:text-[#F7F3EC]">
-                    Indoor Banquet Hall
+                    Banquet Hall
                   </a>
                 </li>
                 <li>
@@ -565,25 +451,24 @@ export function App() {
                 Front Desk
               </h3>
               <ul className="space-y-2.5 text-sm text-[#C6BEB2]">
-                <li>Ganeshpeth Colony, near ST Bus Stand, Nagpur 440018</li>
                 <li>
                   <a href={HOTEL_INFO.phoneHref} className="hover:text-[#F7F3EC]">
                     {HOTEL_INFO.phoneDisplay}
                   </a>
                 </li>
                 <li>Check-in &amp; Check-out: {HOTEL_INFO.checkInOut}</li>
+                <li>24-hour front desk &amp; travel desk</li>
               </ul>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-4 pt-8 text-xs text-[#C6BEB2]/65">
+          <div className="flex flex-wrap items-center justify-between gap-4 pt-6 text-xs text-[#C6BEB2]/65">
             <span>&copy; 2026 Hotel Rahul Deluxe, Nagpur.</span>
-            <span className="tracking-[0.2em] uppercase">Ganeshpeth Colony · Maharashtra</span>
+            <span>Ganeshpeth Colony, Maharashtra 440018</span>
           </div>
         </div>
       </footer>
 
-      {/* Interactive Modals */}
       <ConsultationModal
         state={modalState}
         onClose={() => setModalState({ type: 'closed' })}

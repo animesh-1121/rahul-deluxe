@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { X } from 'lucide-react';
+import { Phone, X } from 'lucide-react';
 import { HOTEL_INFO, ROOM_HIGHLIGHTS } from '../data/hotelData';
 
 export type ModalState =
@@ -58,10 +58,10 @@ export function ConsultationModal({ state, onClose, onOpenInquiry }: Consultatio
           className="fixed inset-0 z-[180] flex items-center justify-center bg-black/75 p-4 backdrop-blur-md"
         >
           <motion.div
-            initial={{ opacity: 0, y: 20, scale: 0.97 }}
+            initial={{ opacity: 0, y: 16, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 12, scale: 0.98 }}
-            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+            exit={{ opacity: 0, y: 10, scale: 0.98 }}
+            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
             role="dialog"
             aria-modal="true"
@@ -78,46 +78,44 @@ export function ConsultationModal({ state, onClose, onOpenInquiry }: Consultatio
 
             {state.type === 'inquiry' && (
               <>
-                <p className="mb-2 text-[11px] font-medium tracking-[0.26em] text-[#C8A464] uppercase">
+                <p className="mb-2 text-[11px] font-medium tracking-[0.24em] text-[#C8A464] uppercase">
                   Hotel Rahul Deluxe · Nagpur
                 </p>
                 {submittedName ? (
                   <div>
                     <h3 className="font-serif-luxury text-3xl text-[#F7F3EC]">
-                      Thank you, <em className="italic text-[#C8A464]">{submittedName}</em>.
+                      Enquiry Noted, {submittedName}
                     </h3>
-                    <div className="mt-4 space-y-2 rounded-sm border border-[#C8A464]/30 bg-white/[0.04] p-4 text-sm leading-relaxed text-[#C6BEB2]">
-                      <p>
-                        Your <strong className="text-[#F7F3EC]">{inquiryType}</strong> request is
-                        ready. For immediate confirmation of room availability, current rates, or
-                        banquet quotes, please contact the front desk directly:
-                      </p>
-                      <p className="text-[#F7F3EC]">
-                        Phone:{' '}
-                        <a href={HOTEL_INFO.phoneHref} className="text-[#C8A464] underline">
-                          {HOTEL_INFO.phoneDisplay}
-                        </a>{' '}
-                        <span className="text-xs text-[#C6BEB2]">
-                          ({HOTEL_INFO.phoneVariantsNote})
-                        </span>
-                      </p>
+                    <p className="mt-3 text-sm leading-relaxed text-[#C6BEB2]">
+                      For live availability, current room tariffs, or banquet quotes for{' '}
+                      <strong className="text-[#F7F3EC]">{inquiryType}</strong>, call the front
+                      desk directly:
+                    </p>
+                    <div className="mt-5 flex flex-wrap gap-3">
+                      <a
+                        href={HOTEL_INFO.phoneHref}
+                        className="inline-flex items-center gap-2 rounded-sm bg-[#C8A464] px-5 py-2.5 text-xs font-semibold tracking-[0.16em] text-[#120F0C] uppercase"
+                      >
+                        <Phone className="h-3.5 w-3.5" />
+                        {HOTEL_INFO.phoneDisplay}
+                      </a>
+                      <button
+                        type="button"
+                        onClick={onClose}
+                        className="rounded-sm border border-white/20 px-5 py-2.5 text-xs tracking-[0.16em] text-[#F7F3EC] uppercase"
+                      >
+                        Close
+                      </button>
                     </div>
-                    <button
-                      type="button"
-                      onClick={onClose}
-                      className="mt-6 rounded-sm border border-[#C8A464] px-6 py-2.5 text-xs font-medium tracking-[0.16em] text-[#C8A464] uppercase transition-colors hover:bg-[#C8A464] hover:text-[#120F0C]"
-                    >
-                      Return to Page
-                    </button>
                   </div>
                 ) : (
                   <>
                     <h3 className="font-serif-luxury pr-8 text-3xl font-normal sm:text-4xl">
-                      Stay &amp; Banquet <em className="italic text-[#C8A464]">Enquiry</em>
+                      Stay &amp; Banquet Enquiry
                     </h3>
                     <p className="mt-2 text-sm text-[#C6BEB2]">
-                      Check-in / Check-out is 12:00 PM (valid photo ID &amp; address proof
-                      required; age 18+). Confirm live room rates or banquet quotes below.
+                      Check-in and check-out at 12:00 PM. Minimum age 18 with valid photo ID and
+                      address proof.
                     </p>
                     <form onSubmit={handleSubmit} className="mt-6 grid gap-4">
                       <div>
@@ -125,14 +123,14 @@ export function ConsultationModal({ state, onClose, onOpenInquiry }: Consultatio
                           htmlFor="rd-name"
                           className="mb-1.5 block text-[11px] tracking-[0.18em] text-[#C6BEB2] uppercase"
                         >
-                          Guest / Organizer Name
+                          Name
                         </label>
                         <input
                           id="rd-name"
                           name="name"
                           type="text"
                           required
-                          placeholder="Your full name"
+                          placeholder="Your name"
                           className="w-full rounded-sm border border-white/15 bg-black/40 px-3.5 py-2.5 text-sm text-[#F7F3EC] placeholder:text-white/30 focus:border-[#C8A464] focus:outline-none"
                         />
                       </div>
@@ -157,7 +155,7 @@ export function ConsultationModal({ state, onClose, onOpenInquiry }: Consultatio
                           htmlFor="rd-service"
                           className="mb-1.5 block text-[11px] tracking-[0.18em] text-[#C6BEB2] uppercase"
                         >
-                          Enquiry For
+                          Enquiry Type
                         </label>
                         <select
                           id="rd-service"
@@ -167,7 +165,7 @@ export function ConsultationModal({ state, onClose, onOpenInquiry }: Consultatio
                         >
                           <option>Deluxe Double Room Booking</option>
                           <option>Indoor Banquet Hall (Wedding / Event)</option>
-                          <option>Travel Desk (Flight / Train Assistance)</option>
+                          <option>Travel Desk Assistance</option>
                         </select>
                       </div>
                       <div>
@@ -175,13 +173,13 @@ export function ConsultationModal({ state, onClose, onOpenInquiry }: Consultatio
                           htmlFor="rd-notes"
                           className="mb-1.5 block text-[11px] tracking-[0.18em] text-[#C6BEB2] uppercase"
                         >
-                          Dates &amp; Guest Count
+                          Dates &amp; Details
                         </label>
                         <textarea
                           id="rd-notes"
                           name="notes"
                           rows={3}
-                          placeholder="Check-in/out dates, rollaway bed needed (approx. ₹500/day), or banquet guest count (80–125)..."
+                          placeholder="Check-in/out dates, extra rollaway bed, or event guest count..."
                           className="w-full rounded-sm border border-white/15 bg-black/40 px-3.5 py-2.5 text-sm text-[#F7F3EC] placeholder:text-white/30 focus:border-[#C8A464] focus:outline-none"
                         />
                       </div>
@@ -189,7 +187,7 @@ export function ConsultationModal({ state, onClose, onOpenInquiry }: Consultatio
                         type="submit"
                         className="mt-2 rounded-sm bg-[#C8A464] px-6 py-3 text-xs font-semibold tracking-[0.2em] text-[#120F0C] uppercase transition-colors hover:bg-[#DFBC7E]"
                       >
-                        Prepare Enquiry
+                        Continue
                       </button>
                     </form>
                   </>
@@ -229,7 +227,7 @@ export function ConsultationModal({ state, onClose, onOpenInquiry }: Consultatio
                   }
                   className="mt-6 rounded-sm bg-[#C8A464] px-6 py-3 text-xs font-semibold tracking-[0.2em] text-[#120F0C] uppercase transition-colors hover:bg-[#DFBC7E]"
                 >
-                  Enquire &amp; Confirm Current Rate
+                  Enquire Now
                 </button>
               </>
             )}
