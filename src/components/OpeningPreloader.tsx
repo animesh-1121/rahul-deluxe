@@ -100,9 +100,9 @@ export function OpeningPreloader({ playKey, onComplete }: OpeningPreloaderProps)
                 initial={{ y: '18%', opacity: 0.95, letterSpacing: '0.08em' }}
                 animate={{ y: '0%', opacity: 1, letterSpacing: '-0.01em' }}
                 transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-                className="font-serif-luxury text-5xl font-normal text-[#F7F3EC] sm:text-7xl md:text-8xl"
+                className="font-serif-luxury text-4xl font-normal text-[#F7F3EC] sm:text-6xl md:text-7xl"
               >
-                Rahul <em className="italic text-[#C8A464]">Deluxe</em>
+                Hotel Rahul <em className="italic text-[#C8A464]">Deluxe</em>
               </motion.h1>
             </div>
 
@@ -114,7 +114,7 @@ export function OpeningPreloader({ playKey, onComplete }: OpeningPreloaderProps)
                 transition={{ duration: 0.7, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
                 className="text-[11px] font-medium tracking-[0.34em] text-[#C6BEB2] uppercase sm:text-xs"
               >
-                Bespoke Hotel &amp; Interior Architecture
+                Ganeshpeth Colony · Nagpur 440018
               </motion.p>
             </div>
 

@@ -32,9 +32,9 @@ const HOTSPOTS: HotspotData[] = [
   {
     id: 'bed',
     code: '01',
-    title: 'Fluted Walnut Canopy Bed',
-    material: 'Smoked American Walnut & Belgian Linen',
-    detail: 'Floating architectural plinth with acoustic fluted timber headboard and warm concealed LED cove.',
+    title: 'Deluxe Double Bed',
+    material: 'Approx. 15 sq m · Sleeps up to 3',
+    detail: 'Comfortable double bed setup with fresh daily housekeeping and optional rollaway bed (~₹500/day).',
     worldPos: [-1.45, 0.95, -1.05],
     cameraPos: [-3.4, 2.3, 2.2],
     targetPos: [-1.35, 0.7, -1.0],
@@ -42,9 +42,9 @@ const HOTSPOTS: HotspotData[] = [
   {
     id: 'sofa',
     code: '02',
-    title: 'Curated Bouclé Suite Sofa',
-    material: 'Oatmeal Heavy Bouclé & Brushed Bronze',
-    detail: 'Deep hospitality proportions tailored for private suite entertaining and restorative evening lounging.',
+    title: 'In-Room Seating Corner',
+    material: 'Relaxed Lounge & TV Viewing',
+    detail: 'Quiet seating area paired with television, complimentary daily newspapers, and prompt room service.',
     worldPos: [1.35, 0.72, 0.85],
     cameraPos: [3.6, 2.1, 3.6],
     targetPos: [1.15, 0.55, 0.65],
@@ -52,9 +52,9 @@ const HOTSPOTS: HotspotData[] = [
   {
     id: 'lamp',
     code: '03',
-    title: 'Alabaster Brass Arch Lamp',
-    material: 'Hand-Turned Aged Brass & Spanish Alabaster',
-    detail: 'Diffuses warm 2400K circadian light across honed stone surfaces and wool rugs.',
+    title: 'Warm Evening Illumination',
+    material: 'Layered Bedside & Floor Lighting',
+    detail: 'Switch between Evening Warmth, Morning Daylight, and Quiet Night to preview room ambiance.',
     worldPos: [2.25, 1.95, -0.55],
     cameraPos: [3.9, 2.5, 2.4],
     targetPos: [1.65, 1.1, -0.45],
@@ -62,9 +62,9 @@ const HOTSPOTS: HotspotData[] = [
   {
     id: 'island',
     code: '04',
-    title: 'Monolithic Travertine Bar',
-    material: 'Honed Roman Travertine & Smoked Glass',
-    detail: 'Custom hospitality minibar and sculptural coffee island with backlit display niche.',
+    title: 'Desk & Wired Internet',
+    material: 'Free Wired Internet & Storage',
+    detail: 'Dedicated console with complimentary wired internet access and laundry/travel desk phone support.',
     worldPos: [1.25, 0.62, -1.45],
     cameraPos: [2.8, 2.2, 1.4],
     targetPos: [1.15, 0.7, -1.35],
@@ -75,10 +75,10 @@ const CAMERA_PRESETS: Record<
   CameraPresetKey,
   { label: string; pos: [number, number, number]; target: [number, number, number] }
 > = {
-  overview: { label: 'Full Suite', pos: [4.9, 3.5, 5.4], target: [0, 0.65, -0.2] },
-  bed: { label: 'Canopy Bed', pos: [-3.4, 2.3, 2.2], target: [-1.35, 0.7, -1.0] },
-  lounge: { label: 'Lounge', pos: [3.6, 2.1, 3.6], target: [1.15, 0.55, 0.65] },
-  bar: { label: 'Bar & Study', pos: [2.8, 2.2, 1.4], target: [1.15, 0.7, -1.35] },
+  overview: { label: 'Room Overview', pos: [4.9, 3.5, 5.4], target: [0, 0.65, -0.2] },
+  bed: { label: 'Double Bed', pos: [-3.4, 2.3, 2.2], target: [-1.35, 0.7, -1.0] },
+  lounge: { label: 'Seating Area', pos: [3.6, 2.1, 3.6], target: [1.15, 0.55, 0.65] },
+  bar: { label: 'Desk & Console', pos: [2.8, 2.2, 1.4], target: [1.15, 0.7, -1.35] },
 };
 
 const MOODS: Array<{
@@ -578,7 +578,7 @@ export function InteractiveHotel3D() {
         <div className="flex items-center gap-3">
           <span className="inline-flex h-2 w-2 rounded-full bg-[#C8A464] shadow-[0_0_12px_#C8A464]" />
           <span className="text-[11px] font-medium tracking-[0.22em] text-[#C8A464] uppercase">
-            Interactive 3D Suite Mockup · Drag to Orbit
+            Interactive 3D Deluxe Room Mockup · Drag to Orbit
           </span>
         </div>
 

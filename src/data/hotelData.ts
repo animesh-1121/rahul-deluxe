@@ -3,10 +3,7 @@ import hotelLoungeImg from '../assets/hotel-lounge.jpg';
 import hotelSuiteImg from '../assets/hotel-suite.jpg';
 import hotelDiningImg from '../assets/hotel-dining.jpg';
 import heroMobileStillImg from '../assets/hero-mobile-still.jpg';
-import aboutInteriorImg from '../assets/about-interior.jpg';
-import projectRiverViewImg from '../assets/project-river-view.jpg';
 import projectHillsHouseImg from '../assets/project-hills-house.jpg';
-import projectOceanBreezeImg from '../assets/project-ocean-breeze.jpg';
 
 export interface WalkthroughScene {
   id: string;
@@ -14,170 +11,144 @@ export interface WalkthroughScene {
   title: string;
   subtitle: string;
   image: string;
-  alt: string;
 }
+
+export const HOTEL_INFO = {
+  name: 'Hotel Rahul Deluxe',
+  shortName: 'Rahul Deluxe',
+  address: 'Ganeshpeth Colony, near ST Bus Stand (Ghat Road / Subhash Road), Nagpur, Maharashtra 440018',
+  city: 'Nagpur, Maharashtra',
+  phoneDisplay: '+91 91215 80188',
+  phoneVariantsNote: 'Listed as 91 912-158-0188 / 91 9121-580188 (confirm current desk line)',
+  phoneHref: 'tel:+919121580188',
+  directoryUrl: 'hotelrahuldeluxe.chobs.in',
+  checkInOut: '12:00 PM',
+};
 
 export const WALKTHROUGH_SCENES: WalkthroughScene[] = [
   {
-    id: 'lobby',
+    id: 'arrival',
     chapter: '01',
-    title: 'Grand Travertine Lobby',
-    subtitle: 'Monumental stone columns & recessed amber illumination',
+    title: 'Reception & Arrival',
+    subtitle: '24-hour front desk beside Ganeshpeth ST Bus Stand',
     image: hotelLobbyImg,
-    alt: 'Rahul Deluxe grand hotel lobby with monumental travertine columns and warm recessed light',
   },
   {
-    id: 'atrium',
+    id: 'lounge',
     chapter: '02',
-    title: 'Chandelier Atrium Lounge',
-    subtitle: 'Smoked walnut paneling & bespoke bouclé hospitality seating',
+    title: 'Guest Lounge',
+    subtitle: 'Quiet comfort in central Nagpur',
     image: hotelLoungeImg,
-    alt: 'Opulent hotel atrium lounge with cascading brass chandeliers and plush cream seating',
   },
   {
-    id: 'hearth',
+    id: 'deluxe-room',
     chapter: '03',
-    title: 'The Hearth & Sunset Lounge',
-    subtitle: 'Hand-troweled lime plaster & warm twilight atmosphere',
-    image: projectHillsHouseImg,
-    alt: 'Contemporary hotel lounge featuring dark walnut walls and amber sunset glow',
+    title: 'Deluxe Double Room',
+    subtitle: '15 sq m city-view stay sleeping up to 3 guests',
+    image: hotelSuiteImg,
   },
   {
-    id: 'suite',
+    id: 'banquet-hall',
     chapter: '04',
-    title: 'Presidential Canopy Suite',
-    subtitle: 'Fluted walnut millwork & glowing alabaster bedside pendants',
-    image: hotelSuiteImg,
-    alt: 'Five-star presidential hotel suite bedroom at dusk with fluted walnut paneling',
+    title: 'Indoor Banquet Hall',
+    subtitle: 'Intimate weddings, rituals & celebrations',
+    image: hotelDiningImg,
   },
   {
-    id: 'dining',
+    id: 'hospitality',
     chapter: '05',
-    title: 'The Travertine Bar & Salon',
-    subtitle: 'Symmetrical fine-dining architecture & backlit brass shelving',
-    image: hotelDiningImg,
-    alt: 'Luxury hotel fine-dining bar and salon with monolithic veined travertine counter',
+    title: 'Hospitality & Dining',
+    subtitle: 'Room service, veg & non-veg banquet menus',
+    image: projectHillsHouseImg,
   },
   {
-    id: 'sanctuary',
+    id: 'evening',
     chapter: '06',
-    title: 'Evening Penthouse Sanctuary',
-    subtitle: 'Quiet twilight stillness crafted for restorative stays',
+    title: 'Restful Evenings',
+    subtitle: 'Daily housekeeping & calm city-view rooms',
     image: heroMobileStillImg,
-    alt: 'Moody dusk penthouse lounge with cream bouclé sofa and glowing arched window',
   },
 ];
 
-export const HERO_STATS = [
-  { prefix: '+', value: 450, suffix: '', label: 'Suites & Spaces Crafted' },
-  { prefix: '+', value: 12, suffix: '', label: 'Years of Excellence' },
-  { prefix: '', value: 98, suffix: '%', label: 'Guest & Client Satisfaction' },
+export const HERO_FACTS = [
+  { value: '12:00 PM', label: 'Check-In & Check-Out' },
+  { value: '15 sq m', label: 'Deluxe Double Room · Sleeps 3' },
+  { value: '80–125', label: 'Indoor Banquet Hall Capacity' },
 ];
 
-export const SECONDARY_STATS = [
-  { prefix: '+', value: 900, suffix: '', label: 'Happy Clients' },
-  { prefix: '+', value: 325, suffix: '', label: 'Bespoke Furniture Pieces' },
-  { prefix: '+', value: 700, suffix: '', label: '3D Spatial Mockups' },
-  { prefix: '+', value: 85, suffix: '', label: 'Hospitality Awards' },
-];
-
-export const EXPERTISE_CARDS = [
+export const ROOM_HIGHLIGHTS = [
   {
-    id: 'presidential-suites',
-    title: 'Presidential Suites',
-    description: 'Tailored dark-toned sanctuaries crafted for effortless rest, privacy, and quiet luxury.',
+    id: 'deluxe-double',
+    tag: 'CONFIRMED ROOM CATEGORY',
+    title: 'Deluxe Double Room',
     image: hotelSuiteImg,
-    tag: 'FLAGSHIP SUITES',
+    description:
+      'Approximately 15 sq m with a city view, one double bed, and sleeping capacity for up to 3 guests. Rollaway extra beds available around ₹500/day.',
     details:
-      'Complete architectural detailing for ultra-luxury suites—combining acoustic timber millwork, custom upholstery, and layered warm circadian lighting.',
+      'Includes free wired internet, television, free daily newspapers, daily housekeeping, room service, and 24-hour front desk support. Confirm current nightly rate and room availability directly with the hotel.',
   },
   {
-    id: 'grand-lobbies',
-    title: 'Grand Lobbies & Atriums',
-    description: 'Monumental travertine arrivals, warm cove illumination, and unforgettable first impressions.',
+    id: 'guest-services',
+    tag: '24-HOUR HOSPITALITY',
+    title: 'Front Desk, Laundry & Travel Desk',
     image: hotelLobbyImg,
-    tag: 'ARRIVAL ARCHITECTURE',
+    description:
+      'Round-the-clock reception, daily housekeeping, laundry service, and an on-site travel desk for flight and train bookings.',
     details:
-      'Spatial choreography from porte-cochère to concierge lounge, uniting monolithic stone surfaces with intimate conversation pockets.',
+      'Designed for smooth transit and family stays in central Nagpur, with credit card acceptance at reception and direct assistance for rail and air travel planning.',
   },
   {
-    id: 'dining-lounges',
-    title: 'Private Dining & Bars',
-    description: 'Atmospheric fine-dining salons balancing backlit brass, sculptural stone, and acoustic calm.',
+    id: 'indoor-banquet',
+    tag: 'WEDDINGS & GATHERINGS',
+    title: 'Indoor Banquet Hall',
     image: hotelDiningImg,
-    tag: 'CULINARY SPACES',
+    description:
+      'One versatile indoor hall accommodating 80–100 seated or 110–125 floating guests, with veg plates listed from ₹500–₹650 (taxes extra).',
     details:
-      'Turnkey hospitality environments engineered for ambiance, effortless staff flow, and tactile guest comfort from aperitif to midnight.',
+      'Non-vegetarian catering and havan ceremonies are permitted. Please note late-night music, overnight events, and valet parking are not available. Request a current tailored quote from the venue.',
   },
 ];
 
-export const SIGNATURE_PROJECTS = [
+export const BANQUET_FACTS = [
+  { label: 'Venue Type', value: '1 Indoor Banquet Hall' },
+  { label: 'Guest Capacity', value: '80–100 Seated · 110–125 Floating (confirm setup)' },
+  { label: 'Veg Catering', value: 'Listed from ₹500 – ₹650 / plate (taxes extra)' },
+  { label: 'Allowed', value: 'Non-veg catering & Havan ceremonies permitted' },
+  { label: 'Restrictions', value: 'No late-night music, no overnight events' },
+  { label: 'Parking Note', value: 'Valet & on-site parking not offered' },
+];
+
+export const NEARBY_LANDMARKS = [
+  { place: 'ST Bus Stand (Ganeshpeth)', distance: 'Next door (Ghat Rd / Subhash Rd)' },
+  { place: 'Raman Science Centre', distance: 'Approx. 10 minutes walk' },
+  { place: 'Sitabuldi Railway Station', distance: 'Approx. 7 minutes by car' },
+  { place: 'Nagpur Airport', distance: 'Approx. 25 minutes by car' },
+];
+
+export const HOTEL_POLICIES = [
   {
-    id: 'obsidian-penthouse',
-    category: 'HOSPITALITY SUITE · NEW YORK',
-    title: 'The Obsidian Penthouse',
-    image: hotelLoungeImg,
-    year: '2026',
-    area: '5,200 sq ft',
-    palette: 'Smoked walnut, veined Nero Marquina, brushed brass, oatmeal bouclé',
-    description:
-      'A double-height penthouse lounge anchored by cascading brass chandeliers and custom deep-seated sofas overlooking the Manhattan skyline.',
+    title: 'Check-In & Check-Out',
+    value: '12:00 PM for both check-in and check-out.',
   },
   {
-    id: 'kensington-residence',
-    category: 'BOUTIQUE HOTEL · LONDON',
-    title: 'Kensington Royal Suite',
-    image: aboutInteriorImg,
-    year: '2025',
-    area: '3,800 sq ft',
-    palette: 'Limestone plaster, pale herringbone oak, Belgian linen, aged bronze',
-    description:
-      'Soft morning daylight washes over sculptural travertine tables and bespoke linen upholstery in this serene London sanctuary.',
+    title: 'Age & Identification',
+    value: 'Minimum check-in age is 18. Valid government photo ID and address proof are required.',
   },
   {
-    id: 'river-view-sanctuary',
-    category: 'MODERN MINIMAL · GENEVA',
-    title: 'River View Residence',
-    image: projectRiverViewImg,
-    year: '2025',
-    area: '3,400 sq ft',
-    palette: 'Honed travertine, blackened steel, natural European oak',
-    description:
-      'Floor-to-ceiling black steel glazing frames misty water views while monolithic stone tables anchor the quiet interior.',
+    title: 'Parking & Pets',
+    value: 'Parking is not offered on property. Pets are not permitted.',
   },
   {
-    id: 'ocean-breeze-villa',
-    category: 'COASTAL RESORT · MONTECITO',
-    title: 'Ocean Breeze Villa',
-    image: projectOceanBreezeImg,
-    year: '2026',
-    area: '4,600 sq ft',
-    palette: 'Limewash plaster, bleached oak beams, sandy travertine, woven cane',
-    description:
-      'Vaulted coastal pavilions where sheer linen drapery catches ocean breezes above sunlit travertine terraces.',
+    title: 'Accepted Payments',
+    value: 'Credit cards accepted at the front desk. Rollaway beds listed at approx. ₹500/day.',
   },
 ];
 
-export const PARTNER_BRANDS = [
-  'METROPOLIS HOSPITALITY',
-  'DESIGNLAND GLOBAL',
-  'ARCHSTUDIO',
-  'HOTELIER COLLECTIVE',
-  'VERANDA LUXE',
-  'AHEAD AWARDS',
-];
-
-export const CLIENT_REVIEWS = [
-  {
-    quote:
-      'Rahul Deluxe transformed our flagship property into a sanctuary of quiet beauty. Every material transition and lighting detail feels effortless.',
-    author: 'Animesh V.',
-    role: 'Boutique Hotelier, Manhattan',
-  },
-  {
-    quote:
-      'From interactive 3D spatial mockups to custom walnut cabinetry, their team delivered architectural precision and warmth beyond our expectations.',
-    author: 'Lauren M.',
-    role: 'Private Residence & Villa Owner',
-  },
+export const MARQUEE_HIGHLIGHTS = [
+  'GANESHPETH COLONY · NAGPUR 440018',
+  'DELUXE DOUBLE ROOMS',
+  'INDOOR BANQUET HALL',
+  '24-HOUR FRONT DESK',
+  'TRAVEL DESK · FLIGHT & TRAIN',
+  'NEAR ST BUS STAND',
 ];
